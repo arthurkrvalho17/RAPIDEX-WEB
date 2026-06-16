@@ -118,26 +118,48 @@ Para sobrescrever sem editar o arquivo:
 
 ## Dados de Teste
 
-### Inserir usuário de suporte
+### Seed — popular o banco com dados de exemplo
 
-O agente de suporte precisa ser inserido manualmente no banco. Execute no **pgAdmin** (`http://localhost:15432`) ou via `docker exec`:
+O arquivo `src/main/resources/db/seed.sql` insere um conjunto completo de dados para desenvolvimento e testes: usuários, prestadores, contratantes, serviços, pedidos, agendamentos, pagamentos, avaliações, chamados e um agente de suporte.
 
+> Execute o seed **após** o backend ter subido ao menos uma vez (o Flyway precisa ter criado as tabelas primeiro).
+
+**Linux / macOS:**
 ```bash
-docker exec -i rapidex-postgres psql -U rapidex -d rapidexdb -c "
-INSERT INTO suporte_usuario (id, nome, email, senha_hash, ativo, criado_em)
-VALUES (
-  gen_random_uuid(),
-  'Admin Suporte',
-  'admin@rapidex.com',
-  crypt('suporte123', gen_salt('bf', 10)),
-  true,
-  NOW()
-);"
+cat src/main/resources/db/seed.sql | docker exec -i rapidex-postgres psql -U rapidex -d rapidexdb
 ```
 
-Credenciais resultantes: `admin@rapidex.com` / `suporte123`
+**Windows (PowerShell):**
+```powershell
+Get-Content src/main/resources/db/seed.sql | docker exec -i rapidex-postgres psql -U rapidex -d rapidexdb
+```
 
-> A extensão `pgcrypto` (usada pela função `crypt`) é habilitada automaticamente pela migração V1.
+#### Credenciais criadas pelo seed
+
+**Usuários do marketplace** — senha de todos: `senha123`
+
+| E-mail | Tipo |
+|--------|------|
+| `joao@rapidex.com` | Prestador (Elétrica, TI) |
+| `maria@rapidex.com` | Prestador (Limpeza, Beleza) |
+| `pedro@rapidex.com` | Ambos (Pet, Aulas) |
+| `carlos@rapidex.com` | Contratante |
+| `ana@rapidex.com` | Contratante |
+
+**Agente de suporte**
+
+| E-mail | Senha |
+|--------|-------|
+| `suporte@rapidex.com` | `senha123` |
+
+#### O que o seed cria
+
+- 3 prestadores com áreas de atuação e 6 serviços cadastrados
+- 2 contratantes com endereços
+- 6 pedidos em diferentes status (`completed`, `accepted`, `pending`, `refused`)
+- Agendamentos e pagamentos vinculados aos pedidos concluídos
+- 3 avaliações (notas 4 e 5) que disparam o trigger de média do prestador
+- 1 agente de suporte e 2 chamados de exemplo
 
 ### Cadastrar usuário comum (via API)
 
@@ -296,6 +318,17 @@ usuario → chamado       (1:N via usuario_id)
 | V1 | `V1__Create_initial_tables.sql` | Schema completo do marketplace: ENUMs, tabelas, triggers de avaliação e `atualizado_em` |
 | V2 | `V2__Alter_Table_Prestadores.sql` | Adiciona `cidade`, `uf` (enum) e tabela `prestador_area_atuacao` |
 | V3 | `V3__Create_Support_Module.sql` | Módulo de suporte: `suporte_usuario`, `chamado`, trigger de prioridade automática |
+
+---
+
+## Equipe
+
+| Nome | Matrícula | Responsabilidade |
+|------|-----------|-----------------|
+| Arthur Carvalho Feitosa Santana de Azevedo | UC24200424 | Backend |
+| Eduarda Alves | UC24102563 | Frontend e fluxos de usuário |
+| Giovana Pacheco Velasco | UC24200330 | Frontend |
+| Gabriel Bocacio Linder | UC24101515 | FIGMA, frontend e gateway de pagamentos |
 
 ---
 
