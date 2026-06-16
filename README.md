@@ -10,15 +10,16 @@ Plataforma de marketplace de serviços que conecta **contratantes** a **prestado
 |--------|-------|
 | Backend | Java 21 · Spring Boot 4.0.6 · Spring Security 6 · Spring Data JPA |
 | Banco de dados | PostgreSQL 16 · Flyway (migrações) · Hibernate 7 |
-| Frontend | Thymeleaf · HTML/CSS/JS |
+| Frontend | React 19 · Vite · React Router DOM |
 | Infraestrutura | Docker · Docker Compose |
-| Build | Maven Wrapper (`mvnw`) |
+| Build | Maven Wrapper (`mvnw`) · npm |
 
 ---
 
 ## Pré-requisitos
 
 - [Java 21](https://adoptium.net/) (JDK)
+- [Node.js 18+](https://nodejs.org/) (inclui npm)
 - [Docker](https://www.docker.com/products/docker-desktop) + Docker Compose
 - Git
 
@@ -52,7 +53,7 @@ Aguarde o healthcheck do Postgres ficar `healthy` antes de prosseguir (normalmen
 docker compose ps
 ```
 
-### 3. Inicie a aplicação
+### 3. Inicie o backend (Spring Boot)
 
 **Linux / macOS:**
 ```bash
@@ -64,21 +65,35 @@ docker compose ps
 .\mvnw spring-boot:run
 ```
 
-Na primeira execução o Flyway aplica automaticamente as 3 migrações de banco (V1, V2, V3). Aguarde a mensagem:
+Na primeira execução o Flyway aplica automaticamente as migrações de banco. Aguarde a mensagem:
 
 ```
 Started RapidexApplication in X.XXX seconds
 ```
 
-A aplicação estará disponível em `http://localhost:8080`.
+A API estará disponível em `http://localhost:8080`.
 
-### 4. Acesse o sistema
+### 4. Inicie o frontend (React + Vite)
 
-| Portal | URL | Como acessar |
-|--------|-----|--------------|
-| Login usuário | `http://localhost:8080/login` | Cadastre primeiro via `/cadastro` |
-| Login suporte | `http://localhost:8080/suporte/login` | Veja seção [Dados de Teste](#dados-de-teste) |
-| pgAdmin | `http://localhost:15432` | `admin@rapidex.com` / `admin` |
+Em um **novo terminal**, a partir da raiz do projeto:
+
+```bash
+cd frontend
+npm install   # apenas na primeira vez ou após mudanças no package.json
+npm run dev
+```
+
+O Vite sobe em `http://localhost:5173` com hot-reload ativo.
+
+### 5. Acesse o sistema
+
+| Portal | URL |
+|--------|-----|
+| Aplicação React | `http://localhost:5173` |
+| API REST | `http://localhost:8080` |
+| pgAdmin | `http://localhost:15432` |
+
+> **pgAdmin:** login `admin@rapidex.com` / `admin`
 
 ---
 
