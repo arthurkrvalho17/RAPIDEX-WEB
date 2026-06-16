@@ -1,0 +1,115 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f2f5;
+}
+
+.login-page .card {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #e4e6ea;
+  padding: 56px 64px 48px;
+  width: 100%;
+  max-width: 540px;
+}
+
+.login-page .logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.login-page .logo-wrap svg { margin-bottom: 12px; }
+
+.login-page .brand-name {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1f4b;
+  letter-spacing: -0.5px;
+}
+
+.login-page h2 {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1f4b;
+  margin: 0 0 20px;
+}
+
+.login-page .field { margin-bottom: 18px; }
+
+.login-page label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1f4b;
+  margin-bottom: 6px;
+}
+
+.login-page input[type='email'],
+.login-page input[type='password'] {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #d0d5e0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1a1f4b;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.login-page input::placeholder { color: #b0b8cc; }
+.login-page input:focus { border-color: #3b87dd; }
+
+.login-page .forgot {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #3b87dd;
+  text-decoration: none;
+}
+.login-page .forgot:hover { text-decoration: underline; }
+
+.login-page .btn-login {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-top: 24px;
+  background: #3b87dd;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.login-page .btn-login:hover { background: #2d74c8; }
+.login-page .btn-login:active { transform: scale(0.99); }
+.login-page .btn-login:disabled { opacity: 0.7; cursor: default; }
+
+.login-page .signup {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #5a6072;
+}
+.login-page .signup a {
+  color: #3b87dd;
+  font-weight: 500;
+  text-decoration: none;
+}
+.login-page .signup a:hover { text-decoration: underline; }
+
+.login-page .alert-error {
+  background: #fff0f0;
+  border: 1px solid #f5c6c6;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #c0392b;
+  margin-bottom: 18px;
+}

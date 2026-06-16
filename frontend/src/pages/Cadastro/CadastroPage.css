@@ -1,0 +1,252 @@
+.cadastro-page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f7f8fc;
+  color: #1a1f4b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOPBAR */
+.cadastro-page .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 40px;
+  background: #fff;
+  border-bottom: 1px solid #e4e6ea;
+}
+.cadastro-page .nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.cadastro-page .nav-logo span { font-size: 19px; font-weight: 700; color: #1a1f4b; }
+.cadastro-page .topbar-link { font-size: 13px; color: #5a6072; }
+.cadastro-page .topbar-link a { color: #3b87dd; font-weight: 600; text-decoration: none; }
+.cadastro-page .topbar-link a:hover { text-decoration: underline; }
+
+/* MAIN */
+.cadastro-page .page-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+
+.cadastro-page .register-card {
+  background: #fff;
+  border: 1px solid #e4e6ea;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+}
+
+/* STEPS HEADER */
+.cadastro-page .steps-header { display: flex; background: #f7f8fc; border-bottom: 1px solid #e4e6ea; }
+.cadastro-page .step-tab { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 16px 8px; position: relative; }
+.cadastro-page .step-tab::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 1px;
+  height: 60%;
+  background: #e4e6ea;
+  transform: translateY(-50%);
+}
+.cadastro-page .step-tab:last-child::after { display: none; }
+.cadastro-page .step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  background: #e4e6ea;
+  color: #8a92a6;
+  transition: all 0.3s;
+}
+.cadastro-page .step-tab.active .step-num { background: #3b87dd; color: #fff; }
+.cadastro-page .step-tab.done .step-num { background: #1d9e75; color: #fff; }
+.cadastro-page .step-label { font-size: 11px; font-weight: 600; color: #8a92a6; text-align: center; line-height: 1.3; }
+.cadastro-page .step-tab.active .step-label { color: #3b87dd; }
+.cadastro-page .step-tab.done .step-label { color: #1d9e75; }
+
+.cadastro-page .progress-bar { height: 3px; background: #e4e6ea; position: relative; overflow: hidden; }
+.cadastro-page .progress-fill { height: 100%; background: linear-gradient(90deg, #3b87dd, #1d9e75); transition: width 0.4s ease; }
+
+.cadastro-page .card-body { padding: 32px 36px; }
+
+.cadastro-page .step-title { font-size: 20px; font-weight: 800; color: #1a1f4b; margin-bottom: 4px; }
+.cadastro-page .step-sub { font-size: 13px; color: #8a92a6; margin-bottom: 28px; }
+
+/* ACCOUNT TYPE */
+.cadastro-page .account-type-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+.cadastro-page .account-type-card {
+  border: 2px solid #e4e6ea;
+  border-radius: 14px;
+  padding: 20px 16px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  background: #fff;
+  position: relative;
+}
+.cadastro-page .account-type-card:hover { border-color: #b5d4f4; background: #f8fbff; }
+.cadastro-page .account-type-card.selected { border-color: #3b87dd; background: #eef5ff; }
+.cadastro-page .account-type-card .check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #3b87dd;
+  color: #fff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.cadastro-page .account-type-card.selected .check { display: flex; }
+.cadastro-page .type-icon { margin-bottom: 10px; display: block; color: #3b87dd; }
+.cadastro-page .type-name { font-size: 15px; font-weight: 700; color: #1a1f4b; margin-bottom: 4px; }
+.cadastro-page .type-desc { font-size: 12px; color: #8a92a6; line-height: 1.4; }
+
+/* FORM */
+.cadastro-page .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+.cadastro-page .form-row.single { grid-template-columns: 1fr; }
+
+.cadastro-page .field { display: flex; flex-direction: column; gap: 6px; }
+.cadastro-page .field label { font-size: 12px; font-weight: 600; color: #5a6072; text-transform: uppercase; letter-spacing: 0.4px; }
+.cadastro-page .field-wrap { position: relative; }
+.cadastro-page .field input,
+.cadastro-page .field select {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid #d0d5e0;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #1a1f4b;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+.cadastro-page .field input:focus,
+.cadastro-page .field select:focus { border-color: #3b87dd; box-shadow: 0 0 0 3px rgba(59, 135, 221, 0.1); }
+.cadastro-page .field input.error { border-color: #e24b4a; box-shadow: 0 0 0 3px rgba(226, 75, 74, 0.1); }
+.cadastro-page .field input.success { border-color: #1d9e75; box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1); }
+
+.cadastro-page .pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #8a92a6;
+  padding: 4px;
+  line-height: 1;
+  display: flex;
+}
+.cadastro-page .pw-toggle:hover { color: #3b87dd; }
+
+.cadastro-page .pw-strength { margin-top: 8px; }
+.cadastro-page .pw-strength-bar { display: flex; gap: 4px; margin-bottom: 4px; }
+.cadastro-page .pw-bar-seg { flex: 1; height: 3px; border-radius: 2px; background: #e4e6ea; transition: background 0.3s; }
+.cadastro-page .pw-bar-seg.weak { background: #e24b4a; }
+.cadastro-page .pw-bar-seg.fair { background: #f5a623; }
+.cadastro-page .pw-bar-seg.good { background: #3b87dd; }
+.cadastro-page .pw-bar-seg.strong { background: #1d9e75; }
+.cadastro-page .pw-strength-label { font-size: 11px; color: #8a92a6; }
+
+.cadastro-page .field-msg { font-size: 11px; margin-top: 4px; display: none; align-items: center; gap: 4px; }
+.cadastro-page .field-msg.error { color: #e24b4a; display: flex; }
+.cadastro-page .field-msg.success { color: #1d9e75; display: flex; }
+
+.cadastro-page .checkbox-wrap { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+.cadastro-page .checkbox-wrap input[type='checkbox'] { width: 18px; height: 18px; cursor: pointer; accent-color: #3b87dd; flex-shrink: 0; margin-top: 1px; }
+.cadastro-page .checkbox-label { font-size: 13px; color: #5a6072; line-height: 1.5; }
+.cadastro-page .checkbox-label a { color: #3b87dd; text-decoration: none; font-weight: 600; }
+.cadastro-page .checkbox-label a:hover { text-decoration: underline; }
+.cadastro-page .checkbox-wrap.error-check .checkbox-label { color: #e24b4a; }
+
+/* success screen */
+.cadastro-page .success-wrap { text-align: center; padding: 16px 0; }
+.cadastro-page .success-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1d9e75, #3b87dd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 8px 24px rgba(29, 158, 117, 0.25);
+}
+.cadastro-page .success-title { font-size: 22px; font-weight: 800; color: #1a1f4b; margin-bottom: 8px; }
+.cadastro-page .success-sub { font-size: 14px; color: #5a6072; line-height: 1.6; margin-bottom: 24px; max-width: 360px; margin-left: auto; margin-right: auto; }
+.cadastro-page .success-detail { background: #f7f8fc; border-radius: 12px; padding: 16px 20px; text-align: left; margin-bottom: 24px; }
+.cadastro-page .success-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; font-size: 13px; border-bottom: 1px solid #e4e6ea; }
+.cadastro-page .success-row:last-child { border-bottom: none; }
+.cadastro-page .success-row-label { color: #8a92a6; font-weight: 500; }
+.cadastro-page .success-row-val { color: #1a1f4b; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+
+/* BUTTONS */
+.cadastro-page .btn-primary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 50px; border: none; border-radius: 12px;
+  background: #3b87dd; color: #fff; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: background 0.2s, transform 0.1s; margin-top: 8px;
+}
+.cadastro-page .btn-primary:hover { background: #2d74c8; }
+.cadastro-page .btn-primary:active { transform: scale(0.99); }
+.cadastro-page .btn-primary:disabled { background: #b5d4f4; cursor: not-allowed; }
+
+.cadastro-page .btn-secondary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 50px; border: 1.5px solid #d0d5e0; border-radius: 12px;
+  background: #fff; color: #5a6072; font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; margin-top: 8px;
+}
+.cadastro-page .btn-secondary:hover { border-color: #3b87dd; color: #3b87dd; }
+
+.cadastro-page .btn-success {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 50px; border: none; border-radius: 12px;
+  background: linear-gradient(135deg, #1d9e75, #1a8a65); color: #fff;
+  font-size: 15px; font-weight: 700; cursor: pointer; transition: opacity 0.2s; margin-top: 8px;
+}
+.cadastro-page .btn-success:hover { opacity: 0.9; }
+
+.cadastro-page .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+
+/* ALERT BANNER */
+.cadastro-page .alert { display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 13px; line-height: 1.5; }
+.cadastro-page .alert.error { background: #fcebeb; border: 1px solid #f7c1c1; color: #a32d2d; }
+.cadastro-page .alert-icon { flex-shrink: 0; margin-top: 1px; }
+
+/* category pills */
+.cadastro-page .category-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.cadastro-page .cat-pill {
+  padding: 7px 14px; border: 1.5px solid #d0d5e0; border-radius: 20px;
+  font-size: 13px; font-weight: 500; color: #5a6072; cursor: pointer;
+  transition: all 0.2s; background: #fff; display: inline-flex; align-items: center; gap: 5px;
+}
+.cadastro-page .cat-pill:hover { border-color: #3b87dd; color: #3b87dd; background: #f0f6ff; }
+.cadastro-page .cat-pill.selected { border-color: #3b87dd; color: #fff; background: #3b87dd; }
+
+/* tooltip */
+.cadastro-page .tooltip { position: relative; display: inline-flex; }
+.cadastro-page .tooltip-icon {
+  width: 16px; height: 16px; border-radius: 50%; background: #d0d5e0; color: #5a6072;
+  font-size: 10px; display: inline-flex; align-items: center; justify-content: center;
+  cursor: help; margin-left: 4px; font-weight: 700;
+}
+.cadastro-page .tooltip-text {
+  display: none; position: absolute; bottom: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%); background: #1a1f4b; color: #fff;
+  font-size: 11px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; z-index: 10; pointer-events: none;
+}
+.cadastro-page .tooltip:hover .tooltip-text { display: block; }
+
+.cadastro-page .req-item { display: flex; align-items: center; }

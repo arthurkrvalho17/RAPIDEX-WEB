@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: Rapidex
+  profiles:
+    active: local
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/rapidexdb?stringtype=unspecified
+    username: rapidex
+    password: rapidex
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: false
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+app:
+  upload:
+    dir: uploads
+
+abacatepay:
+  base-url: https://api.abacatepay.com/v2
+  api-key: ${ABACATEPAY_API_KEY:}
+  webhook-secret: ${ABACATEPAY_WEBHOOK_SECRET:}
+  mock: false
